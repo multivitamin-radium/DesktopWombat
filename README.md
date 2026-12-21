@@ -1,67 +1,87 @@
-# 袋熊大王 · Windows 桌宠
+# DesktopWombat
 
-![袋熊大王](poses.png)
+A small Windows desktop companion that naps at the edge of your screen. Wake it with a hover, pet it, or open a conversation with your own ChatGPT Dot.
 
-一只会趴在屏幕边缘打盹的 Windows 桌宠。摸摸它、逗它玩，或从桌面打开你自己的 ChatGPT Dot 对话。
+**[Download DesktopWombat.exe for Windows x64](https://github.com/multivitamin-radium/DesktopWombat/raw/refs/heads/downloads/DesktopWombat.exe)** · [Download folder](https://github.com/multivitamin-radium/DesktopWombat/tree/downloads)
 
-**[下载 Windows x64 独立版 DesktopWombat.exe](https://github.com/multivitamin-radium/DesktopWombat/raw/refs/heads/downloads/DesktopWombat.exe)** · [下载目录](https://github.com/multivitamin-radium/DesktopWombat/tree/downloads)
+![Wombat King standing, scratching, rubbing against a stump, nuzzling, jumping and dozing](poses.png)
 
-## 第一次使用
+## Start here
 
-1. 点击上方独立版链接下载 DesktopWombat.exe，放在你希望长期保存的文件夹，双击运行。独立版自带 Python 和动画素材，首次启动需要几秒钟。程序目前没有数字签名。
-2. 在屏幕边缘找到抓着边框的小袋熊。若正在全屏游戏或播放视频，请先退出全屏。将鼠标停在袋熊身上片刻即可展开。
-3. 可以直接摸头、轻扫屁股或按住身体拖动。右键可退出、切换语言、关闭叫声或管理开机启动。更新前请先右键退出旧版。
-4. 只玩桌宠无需登录。使用助手需要能访问 ChatGPT Dots 的账号。请先在 Microsoft Edge 登录自己的账号。
+1. Save `DesktopWombat.exe` in a folder you plan to keep and double-click it. The standalone app includes Python and the artwork. It is unsigned and may take a few seconds to start.
+2. Look for two paws gripping the edge of your screen. Move the pointer over the wombat and pause briefly to wake it. If a game or video is in full screen, exit full screen first.
+3. **Switch to English** by right-clicking the wombat and choosing **切换到 English**. This changes the desktop app only. Choose **Switch to 中文** to switch back.
+4. To quit, right-click and choose **Quit Wombat King**. Quit before replacing the executable with a newer version.
 
-## 接入自己的 Dot
+You can play with the wombat without signing in. To use the assistant, use Microsoft Edge to sign in to a ChatGPT account that has access to Dots.
 
-1. 用 Edge 打开 [ChatGPT Dots](https://chatgpt.com/dots)，选择要连接的助手，进入具体对话。
-2. 按 Ctrl+L、Ctrl+C 复制地址栏的完整网址。格式示例为 `https://chatgpt.com/dots/example_123~abc`。请使用实际对话地址，首页、分享链接和带查询参数的网址无法绑定。
-3. 右键袋熊，选择 **更换 Dot 对话链接…**，粘贴并保存。先点左侧对话气泡，确认打开的是自己的对话。清空网址并保存可解除绑定。
-4. 要语音交谈，点击 **呼叫大王**，保持 Edge 小窗在前台，按网页提示授权麦克风。支持任意名称的 Dot，自动拨号前会核对已绑定的对话网址。等待约 12 秒仍未接通时，核对对话后手动点网页电话图标。
-5. 看到通话状态后再说出任务。助手能力和可访问的数据由你的 Dot 与已授权服务决定。请在网页中完成任务确认、静音或挂断。
+## Connect your ChatGPT Dot
 
-下载包不包含作者的助手配置、私人链接或聊天记录。绑定信息按 Windows 用户保存。请勿在 Issue 中粘贴真实对话链接。
+**Dots with any name are supported.** The app checks your saved conversation URL before attempting a call.
 
-程序用 Edge 的应用窗口模式打开官方对话。DotWindow.exe 使用 Windows UI Automation，只在新出现的前台 Edge 窗口中核对实际对话网址与绑定网址是否一致，通过后调整大小并置顶。只有点击呼叫才查找唯一可用的发起通话按钮并尝试操作一次。打开文字对话不会拨号。切换前台窗口、网页改版、按钮语言不匹配、登录失效、系统拦截辅助程序等都可能需要手动操作。没有 Edge 时尝试默认浏览器。关闭小窗可解除该窗口的置顶。
+1. In Edge, open [ChatGPT Dots](https://chatgpt.com/dots), select your Dot and open the conversation you want to use.
+2. Press **Ctrl+L**, then **Ctrl+C** to copy the full URL from the address bar. It should look like `https://chatgpt.com/dots/example_123~abc`. Use your own conversation URL. The Dots home page, share links and URLs with query parameters are not accepted.
+3. Right-click the wombat, select **Change Dot URL…** (更换 Dot 对话链接…), paste the URL and save.
+4. Wake the wombat and click the **chat bubble** on the left. Check that the correct conversation opens. This opens text chat without placing a call.
 
-桌宠没有内嵌 Dot SDK，也不提供后台语音唤醒。它不直接采集音频、读取账号凭据或同步对话历史。麦克风和任务权限由 ChatGPT 与浏览器管理。绑定网址保存在当前用户的 %LOCALAPPDATA%\WombatKing\dot.json 中，勿将此文件分享给他人。分发包不含个人链接和模拟语音。
+To switch Dots, save a different URL. To disconnect, clear the field and save.
 
-## 陪它玩
+### Make a voice call
 
-- 休息时双爪抓住屏幕边缘，左右镜像显示。当前屏幕的前台应用进入全屏，袋熊会隐藏，退出全屏后回到贴边休息。休息图为 68 × 93 像素，展开为 234 × 205 像素。
-- 在右侧圆臀上点一下，或不按键来回轻扫。第一次会撑住前爪、抬后腿挠臀侧，第二次会靠着树桩蹭屁股，之后轮换。静止悬停不会触发动作。
-- 摸头会轮换贴贴、偷看、蹦跳和犯困。按住身体拖动可以换边。鼠标移开后默认 3 秒收起。右键可立即收起。悬停展开时保留原窗口的键盘焦点，点过袋熊后可按 Esc。
-- 下排依次打开日历、定时任务和 Gmail。点设置 →「切换到 English」可切换桌宠界面语言，选「Switch to 中文」切回。偏好按 Windows 用户保存，不改变 ChatGPT 网页的语言。设置里还可管理登录自启和选择收起延时（1、3 或 6 秒）。右键菜单还提供更换对话链接和退出功能。开机自启默认关闭。
-- 将鼠标悬停在吉祥物上可展开。轻抚它的头部或臀部。选择“设置”→“switch to 中文”即可返回中文界面。**呼叫Dot**会在Edge浏览器中尝试发起真实语音通话。点击对话气泡可开启对话，但不会拨打电话。
+Click **Call Dot** (呼叫大王) when you are ready to start a real call. Keep the new Edge window in front and grant microphone access if prompted. Wait until ChatGPT shows that the call is connected before speaking. Use the web page to confirm tasks, mute the microphone or hang up.
 
-## 从源码运行和打包
+If the call has not started after about 12 seconds, check that you are signed in and looking at the right conversation, then click the phone icon on the page. Switching windows, a different button language or a change to the ChatGPT interface can interrupt automatic dialing. Without Edge, the app tries your default browser and you start the call manually.
 
-在 Windows x64 安装 Python 3.12（含 Tcl/Tk），下载完整源码后双击 Start-Wombat.cmd。直接运行源码无需安装构建依赖。使用以下命令生成独立程序，输出位于 dist/DesktopWombat.exe。构建机需要 .NET Framework 4.x 的 C# 编译器。
+## Play and customize
+
+| Action | What happens |
+| --- | --- |
+| Stroke the head | Cycle through a nuzzle, a peek, a hop and a sleepy nod. |
+| Click or stroke the rump | Alternate between a hind-paw scratch and a rub against a stump. |
+| Click the body | Hear a short chirp. Toggle **Click sound** in settings. |
+| Drag the body | Move the wombat to either edge of the screen. |
+| Move the pointer away | The wombat folds away after 3 seconds by default. Choose 1, 3 or 6 seconds in settings. |
+| Enter full screen | The wombat hides until you leave full screen. |
+| Use the bottom row | Open Google Calendar, ChatGPT schedules or Gmail. |
+
+Right-click to hide the wombat immediately or manage startup at Windows sign-in. Startup is off by default. Settings are saved separately for each Windows user.
+
+## Privacy and permissions
+
+The app saves your conversation URL in `%LOCALAPPDATA%\WombatKing\dot.json`. Keep this file and your real conversation URL out of public issues and screenshots. The download contains no personal Dot configuration or chat history.
+
+The desktop app opens ChatGPT in a browser. It does not record audio, listen for a wake word, read credentials or sync conversations. ChatGPT and your browser handle microphone access. Your Dot and its connected services determine which tasks it can perform.
+
+The bundled `DotWindow.exe` helper uses Windows UI Automation to check a newly opened foreground Edge window against the saved URL. It positions the matching window on top. Only **Call Dot** attempts to activate a single matching call button, once. Close the window to dismiss it.
+
+## Run from source
+
+On Windows x64, install Python 3.12 with Tcl/Tk. Download or clone the full repository and double-click `Start-Wombat.cmd`. Running from source requires no additional Python packages.
+
+### Build the standalone EXE
+
+Run these commands in PowerShell from the repository root. The build uses the .NET Framework 4.x C# compiler to rebuild the Edge helper.
 
 ```powershell
 python -m pip install pyinstaller==6.22.3
 .\Build-EXE.cmd
 ```
 
-## 测试和重建
+The output is `dist\DesktopWombat.exe`. To rebuild only the helper, run `.\Build-DotWindow.cmd`.
 
+### Development tools
 
+- Run `.\Run-Test.cmd` for regression checks. Run `python preview.py` to preview animations and check transparency. Quit the desktop pet first and use `python preview.py --fullscreen` to check hiding and recovery.
+- To check the saved Dot in Edge without dialing, run `python -c "import voice; print(voice.open_dot(voice.load(), check=True))"`. A result of `ready` means the helper found an available call button.
+- To regenerate the artwork, quit the app, install Pillow and resvg-py 0.5.0, and run `python build_art.py` on Windows with Microsoft YaHei installed. Edit `animation.py` for artwork and motion or `layout.py` for the menu.
+- Run `python build_chirp.py` to regenerate `sounds/coo.wav`.
 
-- 双击 Run-Test.cmd 运行回归测试。命令 python preview.py 会打开两段本地动画并检查帧数、半透明边缘和透明区点击穿透。先退出已运行的桌宠，运行 python preview.py --fullscreen 还会用短暂的全屏窗口检查自动隐藏和恢复。测试不会拨号。
-- 使用 python -c "import voice; print(voice.open_dot(voice.load(),check=True))" 可在已绑定的 Windows 用户下检查真实网页。返回 ready 表示找到可操作按钮，检测不会拨号，不代表通话已建立。
-- 如需改绘，先退出运行中的桌宠以释放素材文件。安装 Pillow 和 resvg-py 0.5.0，在有微软雅黑的 Windows 上运行 python build_art.py。动画曲线与矢量路径在 animation.py，菜单布局在 layout.py。动作按 50 帧/秒制作，呼吸按 24 帧/秒制作。实际显示速度受机器负载影响。
-- 双击 Build-DotWindow.cmd 使用系统 .NET Framework 4.x 的 C# 编译器从 DotWindow.cs 重建辅助程序。没有该程序时只能手动发起通话。
+## References
 
-## 设计与接入参考
+[Dot calling guide](https://learn.chatgpt.com/docs/dots/channels) · [Kando](https://github.com/kando-menu/kando) · [VPet](https://github.com/LorisYounger/VPet) · [Australian Museum: Bare-nosed Wombat](https://australian.museum/learn/animals/mammals/bare-nosed-wombat/)
 
-- [ChatGPT 官方 Dot 通话说明](https://learn.chatgpt.com/docs/dots/channels)介绍了网页端电话按钮和同一个 Dot 的联系渠道。桌宠的自动操作依赖网页当前界面。
-- [Kando](https://github.com/kando-menu/kando) 的径向布局和 [VPet](https://github.com/LorisYounger/VPet) 的桌宠动作分类为交互提供参考。
-- [裸鼻袋熊](https://australian.museum/learn/animals/mammals/bare-nosed-wombat/)的体形特征与用户提供的两张图片、五段动图共同用于观察比例和动作。角色、配件、树桩和图标均用原创路径绘制，便携包不含参考原件。
+## License
 
-点击展开的袋熊会播放原创短鸣，可在设置中关闭。拖动和悬停无声。运行 python build_chirp.py 可重新生成 sounds/coo.wav。
-## 授权
+The original code, artwork, animations, sounds and documentation are available under the [MIT License](LICENSE). Commercial use, modification and redistribution are permitted. Include the copyright and permission notices in copies or substantial portions of the project. Third-party components retain their own licenses.
 
-本仓库的原创代码、美术、动画、音效和文档采用 [MIT 许可证](LICENSE)，允许商用、修改和再分发。复制或分发本项目或其实质性部分时，请保留版权与许可声明。第三方组件遵循各自许可。
-
-本项目由社区独立开发，与 OpenAI 无官方隶属关系。
+DesktopWombat is an independent community project and is not affiliated with OpenAI.

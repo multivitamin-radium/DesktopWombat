@@ -1,4 +1,4 @@
-// Work only in a newly opened foreground Edge app window. No screen coordinates,
+﻿// Work only in a newly opened foreground Edge app window. No screen coordinates,
 // keystrokes, microphone access, page scripts, or traversal of conversation text.
 using System;
 using System.Collections.Generic;
@@ -34,7 +34,6 @@ class DotWindow {
     static bool Matches(AutomationElement doc, string url) {
         object value;
         return doc != null && !doc.Current.IsOffscreen &&
-            doc.Current.Name.Trim() == "袋熊大王" &&
             doc.TryGetCurrentPattern(ValuePattern.Pattern, out value) &&
             ((ValuePattern)value).Current.Value.TrimEnd('/') == url;
     }

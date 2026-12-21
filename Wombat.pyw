@@ -322,7 +322,7 @@ class Wombat:
 
     def show_notice(self,now):
         if self.voice_busy:
-            label=self.t('正在打开袋熊大王…','Opening your Dot…')
+            label=self.t('正在打开你的 Dot…','Opening your Dot…')
         elif self.status and now<self.status_until:
             label=self.t(*self.status)
         else:
@@ -350,8 +350,8 @@ class Wombat:
         self.modal=True
         try:
             value=simpledialog.askstring('ChatGPT Dot',self.t(
-                '粘贴袋熊大王在浏览器中的完整对话网址。留空解除绑定。\n仅保存到当前 Windows 用户。请勿粘贴分享链接。',
-                'Paste the private conversation URL for 袋熊大王.\nStored for this user only. Clear to unlink.'),
+                '粘贴你的 Dot 在浏览器中的完整对话网址。留空解除绑定。\n仅保存到当前 Windows 用户。请勿粘贴分享链接。',
+                'Paste the private conversation URL for your Dot.\nStored for this user only. Clear to unlink.'),
                 parent=self.root,initialvalue='' if self.dot==voice.HOME else self.dot)
             if value is not None:
                 voice.bind(value)

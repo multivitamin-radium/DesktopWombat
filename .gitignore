@@ -1,0 +1,10 @@
+**/__pycache__/
+*.pyc
+*.zip
+.build*/
+dot.json
+*.tmp
+.env*
+dist/
+build/
+*.spec

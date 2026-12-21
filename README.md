@@ -4,11 +4,11 @@
 
 一只会趴在屏幕边缘打盹的 Windows 桌宠。摸摸它、逗它玩，或从桌面打开你自己的 ChatGPT Dot 对话。
 
-**[下载 Windows x64 独立版 DesktopWombat.exe](https://github.com/multivitamin-radium/DesktopWombat/releases/latest/download/DesktopWombat.exe)** · [所有版本](https://github.com/multivitamin-radium/DesktopWombat/releases)
+**[下载 Windows x64 独立版 DesktopWombat.exe](https://github.com/multivitamin-radium/DesktopWombat/raw/refs/heads/downloads/DesktopWombat.exe)** · [下载目录](https://github.com/multivitamin-radium/DesktopWombat/tree/downloads)
 
 ## 第一次使用
 
-1. 在 Releases 的 Assets 中下载 DesktopWombat.exe，放在你希望长期保存的文件夹，双击运行。独立版自带 Python 和动画素材，首次启动需要几秒钟。程序目前没有数字签名。
+1. 点击上方独立版链接下载 DesktopWombat.exe，放在你希望长期保存的文件夹，双击运行。独立版自带 Python 和动画素材，首次启动需要几秒钟。程序目前没有数字签名。
 2. 在屏幕边缘找到抓着边框的小袋熊。若正在全屏游戏或播放视频，请先退出全屏。将鼠标停在袋熊身上片刻即可展开。
 3. 可以直接摸头、轻扫屁股或按住身体拖动。右键可退出、切换语言、关闭叫声或管理开机启动。更新前请先右键退出旧版。
 4. 只玩桌宠无需登录。使用助手需要能访问 ChatGPT Dots 的账号。请先在 Microsoft Edge 登录自己的账号。

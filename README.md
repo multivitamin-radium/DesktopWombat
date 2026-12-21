@@ -60,6 +60,11 @@ To run the source version, install Python 3.12 with Tcl/Tk on Windows x64 and do
 
 ## License
 
-The original code, artwork, animations, sounds and documentation are available under the [MIT License](LICENSE). Commercial use, modification and redistribution are permitted. Include the copyright and permission notices in copies or substantial portions of the project. Third-party components retain their own licenses.
+**Noncommercial use only.** You may use, modify and share this version for noncommercial purposes under the applicable terms.
+
+- Software and compiled programs use [PolyForm Noncommercial 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0).
+- Original artwork, animation assets, icons, sounds and documentation use [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).
+
+Keep the [license notices](LICENSE) when sharing. Credit multivitamin-radium and indicate changes to creative works. For commercial use outside these grants, contact the rights holder for permission. Third-party components retain their own licenses. Earlier MIT releases retain their original terms.
 
 DesktopWombat is an independent community project and is not affiliated with OpenAI.

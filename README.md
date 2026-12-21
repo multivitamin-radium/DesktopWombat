@@ -33,7 +33,7 @@
 - 在右侧圆臀上点一下，或不按键来回轻扫。第一次会撑住前爪、抬后腿挠臀侧，第二次会靠着树桩蹭屁股，之后轮换。静止悬停不会触发动作。
 - 摸头会轮换贴贴、偷看、蹦跳和犯困。按住身体拖动可以换边。鼠标移开后默认 3 秒收起。右键可立即收起。悬停展开时保留原窗口的键盘焦点，点过袋熊后可按 Esc。
 - 下排依次打开日历、定时任务和 Gmail。点设置 →「切换到 English」可切换桌宠界面语言，选「Switch to 中文」切回。偏好按 Windows 用户保存，不改变 ChatGPT 网页的语言。设置里还可管理登录自启和选择收起延时（1、3 或 6 秒）。右键菜单还提供更换对话链接和退出功能。开机自启默认关闭。
-- Hover over the mascot to expand. Stroke the head or rump. Choose Settings → Switch to 中文 to return to Chinese. **Call Dot** attempts a real voice call in Edge. The chat bubble opens the conversation without calling.
+- 将鼠标悬停在吉祥物上可展开。轻抚它的头部或臀部。选择“设置”→“switch to 中文”即可返回中文界面。**呼叫Dot**会在Edge浏览器中尝试发起真实语音通话。点击对话气泡可开启对话，但不会拨打电话。
 
 ## 从源码运行和打包
 

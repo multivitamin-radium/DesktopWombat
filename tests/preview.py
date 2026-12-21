@@ -3,12 +3,15 @@ import runpy
 import tkinter as tk
 import time
 from pathlib import Path
+import sys
+HERE = Path(__file__).resolve().parents[1] / 'app'
+sys.path.insert(0, str(HERE))
 from layout import ART,SCALE,WAKE_MS,W,H,TW,TH
 from unittest.mock import patch
 import tempfile
 import language
 
-app=runpy.run_path(str(Path(__file__).with_name('Wombat.pyw')))
+app=runpy.run_path(str(HERE/'Wombat.pyw'))
 root=tk.Tk()
 pet=app['Wombat'](root,app['load_links']())
 root.update()

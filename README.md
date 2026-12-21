@@ -4,7 +4,7 @@ A small Windows desktop companion that naps at the edge of your screen. Wake it 
 
 **[Download DesktopWombat.exe for Windows x64](https://github.com/multivitamin-radium/DesktopWombat/raw/refs/heads/downloads/DesktopWombat.exe)** · [Download folder](https://github.com/multivitamin-radium/DesktopWombat/tree/downloads)
 
-![Wombat King standing, scratching, rubbing against a stump, nuzzling, jumping and dozing](poses.png)
+![Wombat King standing, scratching, rubbing against a stump, nuzzling, jumping and dozing](docs/images/poses.png)
 
 ## Start here
 
@@ -54,31 +54,9 @@ The desktop app opens ChatGPT in a browser. It does not record audio, listen for
 
 The bundled `DotWindow.exe` helper uses Windows UI Automation to check a newly opened foreground Edge window against the saved URL. It positions the matching window on top. Only **Call Dot** attempts to activate a single matching call button, once. Close the window to dismiss it.
 
-## Run from source
+## Source and development
 
-On Windows x64, install Python 3.12 with Tcl/Tk. Download or clone the full repository and double-click `Start-Wombat.cmd`. Running from source requires no additional Python packages.
-
-### Build the standalone EXE
-
-Run these commands in PowerShell from the repository root. The build uses the .NET Framework 4.x C# compiler to rebuild the Edge helper.
-
-```powershell
-python -m pip install pyinstaller==6.22.3
-.\Build-EXE.cmd
-```
-
-The output is `dist\DesktopWombat.exe`. To rebuild only the helper, run `.\Build-DotWindow.cmd`.
-
-### Development tools
-
-- Run `.\Run-Test.cmd` for regression checks. Run `python preview.py` to preview animations and check transparency. Quit the desktop pet first and use `python preview.py --fullscreen` to check hiding and recovery.
-- To check the saved Dot in Edge without dialing, run `python -c "import voice; print(voice.open_dot(voice.load(), check=True))"`. A result of `ready` means the helper found an available call button.
-- To regenerate the artwork, quit the app, install Pillow and resvg-py 0.5.0, and run `python build_art.py` on Windows with Microsoft YaHei installed. Edit `animation.py` for artwork and motion or `layout.py` for the menu.
-- Run `python build_chirp.py` to regenerate `sounds/coo.wav`.
-
-## References
-
-[Dot calling guide](https://learn.chatgpt.com/docs/dots/channels) · [Kando](https://github.com/kando-menu/kando) · [VPet](https://github.com/LorisYounger/VPet) · [Australian Museum: Bare-nosed Wombat](https://australian.museum/learn/animals/mammals/bare-nosed-wombat/)
+To run the source version, install Python 3.12 with Tcl/Tk on Windows x64 and double-click `Start-Wombat.cmd`. See the [developer guide](docs/Development.md) for building the EXE, editing artwork and running checks.
 
 ## License
 

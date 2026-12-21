@@ -1,4 +1,7 @@
 from pathlib import Path
+import sys
+HERE = Path(__file__).resolve().parents[1] / 'app'
+sys.path.insert(0, str(HERE))
 from types import SimpleNamespace
 from unittest.mock import Mock, patch
 import math
@@ -10,7 +13,7 @@ import voice
 from layout import ART, SCALE, SPRITE, W, H, TW, TH, WAKE_MS
 from language import load, save, load_delay, save_delay
 
-HERE=Path(__file__).resolve().parent
+
 UI=runpy.run_path(str(HERE/'Wombat.pyw'))
 
 class RenderTests(unittest.TestCase):

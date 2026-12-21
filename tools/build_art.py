@@ -1,13 +1,15 @@
 """Offline artwork renderer. Requires Pillow, resvg-py and Microsoft YaHei UI."""
 from pathlib import Path
-import io
 import sys
+HERE = Path(__file__).resolve().parents[1] / 'app'
+sys.path.insert(0, str(HERE))
+import io
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 from animation import art, resting, COUNTS, W, H, FPS
 import layout
 
-HERE=Path(__file__).resolve().parent
-sys.path.insert(0,str(HERE/'.build-tools'))
+
+PREVIEW = HERE.parent / 'docs' / 'images'
 import resvg_py
 OUT=HERE/'sprites'
 
@@ -47,7 +49,7 @@ def sprite_pose(pose):
 
 def static_assets():
     OUT.mkdir(exist_ok=True)
-    (HERE/'wombat-original.svg').write_text(art('idle',0),encoding='utf8')
+    (PREVIEW/'wombat-original.svg').write_text(art('idle',0),encoding='utf8')
     rest=illustration(resting(),(layout.TW,layout.TH))
     rest.save(OUT/'rest.png')
     rest.transpose(Image.Transpose.FLIP_LEFT_RIGHT).save(OUT/'rest_left.png')
@@ -56,13 +58,13 @@ def static_assets():
     sheet.paste(a,(296,21),a)
     a=a.transpose(Image.Transpose.FLIP_LEFT_RIGHT)
     sheet.paste(a,(0,21),a)
-    sheet.save(HERE/'rest-preview.png')
+    sheet.save(PREVIEW/'rest-preview.png')
     poses=[('idle',0),('scratch',.32),('rub',.34),('nuzzle',.44),('hop',.48),('doze',.55)]
     sheet=Image.new('RGB',(3*W,2*H),'#fff6e6')
     for i,(name,t) in enumerate(poses):
         a=illustration(art(name,t),(W,H))
         sheet.paste(a,(W*(i%3),H*(i//3)),a)
-    sheet.save(HERE/'poses.png')
+    sheet.save(PREVIEW/'poses.png')
 
 ICONS={
  'call':'<path fill="#402e31" stroke="none" d="M4 2 Q2 2 2 6 Q3 18 17 22 Q21 22 22 18 L22 16 Q22 15 16 12.8 Q15 12 13 15 Q9 13 8 10 Q11 8 10 7 L7 2Z"/>',
@@ -110,7 +112,7 @@ def menu():
                 im.save(OUT/f'ui_{spec[0]}_{locale}{hover}.png')
                 if not hover:
                     canvas.alpha_composite(im,layout.bubble_geometry(spec)[:2])
-        canvas.save(HERE/f'menu-{locale}.png')
+        canvas.save(PREVIEW/f'menu-{locale}.png')
 
 def preview(pose):
     frames=[]
@@ -119,7 +121,7 @@ def preview(pose):
         bg=Image.new('RGB',a.size,'#f3e4cd')
         bg.paste(a,(0,0),a)
         frames.append(bg)
-    frames[0].save(HERE/f'{pose}.gif',save_all=True,append_images=frames[1:],loop=0,
+    frames[0].save(PREVIEW/f'{pose}.gif',save_all=True,append_images=frames[1:],loop=0,
                    duration=[1000//FPS]*(len(frames)-1)+[700],disposal=2)
 
 if __name__=='__main__':

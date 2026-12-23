@@ -46,6 +46,12 @@ If the call has not started after about 12 seconds, check that you are signed in
 
 Right-click to hide the wombat immediately or manage startup at Windows sign-in. Startup is off by default. Settings are saved separately for each Windows user.
 
+## Updates
+
+From version 1.1.0, DesktopWombat checks a public GitHub version file in the background at most once a day. When a new version is available, wake the wombat to see a notice. Right-click for **Check for updates**, **Download** or **Auto-check**. The request sends no Dot URL or account settings. Offline checks fail silently.
+
+Download the new EXE, quit the old one and replace it in the same folder. Your saved Dot and preferences carry over. Earlier versions require this manual upgrade once.
+
 ## Privacy and permissions
 
 The app saves your conversation URL in `%LOCALAPPDATA%\WombatKing\dot.json`. Keep this file and your real conversation URL out of public issues and screenshots. The download contains no personal Dot configuration or chat history.

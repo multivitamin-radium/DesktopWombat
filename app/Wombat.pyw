@@ -16,6 +16,8 @@ from animation import COUNTS, POSES, RUMP_POSES, FPS, IDLE_FPS
 from layout import W,H,TW,TH,ART,BUBBLES,bubble_geometry,art_point,WAKE_MS
 import desktop
 import language
+import updates
+import sys
 import sound
 import voice
 
@@ -63,6 +65,12 @@ class Wombat:
         self.rump_index=0
         self.drag=None
         self.results=queue.SimpleQueue()
+        self.update_results=queue.SimpleQueue()
+        self.prefs=updates.load()
+        self.checking=False
+        self.next_check=0
+        self.update_shown=False
+        self.auto_enabled=False
         self.voice_busy=False
         self.status=None
         self.status_until=self.next_poll=0
@@ -429,6 +437,53 @@ class Wombat:
         except OSError:
             self.say('本次有效，未保存','Session only')
 
+    def check_version(self,manual=False):
+        if self.checking:
+            return
+        self.checking=True
+        self.prefs['checked']=time.time()
+        updates.save(self.prefs)
+        def worker():
+            self.update_results.put((manual,updates.fetch()))
+        threading.Thread(target=worker,daemon=True).start()
+
+    def toggle_updates(self):
+        self.prefs['auto']=not self.prefs.get('auto',True)
+        self.next_check=0
+        if not updates.save(self.prefs):
+            messagebox.showwarning('DesktopWombat',self.t('无法保存偏好','Could not save preference'))
+
+    def update_tick(self,now):
+        if self.auto_enabled and now>=self.next_check:
+            self.next_check=now+60
+            age=time.time()-self.prefs.get('checked',0)
+            if self.prefs.get('auto',True) and not self.hidden and (age>=86400 or age<0):
+                self.check_version()
+        if self.hidden or self.modal:
+            return
+        if not self.update_results.empty():
+            manual,value=self.update_results.get_nowait()
+            self.checking=False
+            if value:
+                self.prefs['latest']=value
+                updates.save(self.prefs)
+            if manual:
+                self.modal=True
+                try:
+                    if updates.newer(value):
+                        self.update_shown=True
+                        if messagebox.askyesno('DesktopWombat',self.t(f'发现新版 {value}，打开下载页？',f'Open download page for {value}?')):
+                            webbrowser.open(updates.PAGE)
+                    else:
+                        msg=self.t('已是最新版','Up to date') if value else self.t('检查失败，请稍后重试','Check failed. Try again later.')
+                        messagebox.showinfo('DesktopWombat '+updates.VERSION,msg)
+                finally:
+                    self.modal=False
+        latest=self.prefs.get('latest')
+        if self.opened and not self.update_shown and self.prefs.get('auto',True) and updates.newer(latest):
+            self.say(f'新版 {latest} · 右键下载',f'Update {latest} · Right-click')
+            self.update_shown=True
+
     def context(self,event=None):
         self.cancel_wake()
         # Windows can deliver a menu selection after tk_popup returns. Retain the
@@ -452,8 +507,15 @@ class Wombat:
                 value=seconds,variable=self.delay_choice,command=lambda s=seconds:self.set_delay(s))
         menu.add_cascade(label=self.t(f'移开后收起 · {self.sleep_delay} 秒',
                                       f'Hide after · {self.sleep_delay} s'),menu=delays)
+        latest=self.prefs.get('latest')
+        if updates.newer(latest):
+            menu.add_command(label=self.t(f'下载新版 {latest}',f'Download {latest}'),command=lambda:webbrowser.open(updates.PAGE))
         if event is not None:
             menu.add_separator()
+            label=self.t('正在检查更新…','Checking…') if self.checking else self.t('检查更新','Check for updates')
+            menu.add_command(label=label+' · '+updates.VERSION,command=lambda:self.check_version(True))
+            enabled=self.prefs.get('auto',True)
+            menu.add_command(label=self.t('自动检查更新 · 开','Auto-check · On') if enabled else self.t('自动检查更新 · 关','Auto-check · Off'),command=self.toggle_updates)
             menu.add_command(label=self.t('更换 Dot 对话链接…','Change Dot URL…'),command=self.link_dialog)
             if self.opened:
                 menu.add_command(label=self.t('立即收起','Hide now'),command=lambda:self.toggle(False))
@@ -469,6 +531,7 @@ class Wombat:
 
     def loop(self):
         now=self.now()
+        self.update_tick(now)
         if self.language_badge and now>=self.status_until:
             self.language_badge=None
             if self.layer and not self.hidden:
@@ -534,8 +597,21 @@ class Wombat:
 if __name__=='__main__':
     root=tk.Tk()
     try:
-        Wombat(root,load_links())
+        pet=Wombat(root,load_links())
+        if '--smoke-test' in sys.argv:
+            root.update_idletasks()
+            if not pet.layer or not (HERE/'DotWindow.exe').is_file() or not (HERE/'sounds/coo.wav').is_file():
+                raise SystemExit(2)
+            pet.toggle(True)
+            root.update_idletasks()
+            pet.toggle(False)
+            root.destroy()
+            raise SystemExit(0)
+        pet.auto_enabled=True
+        pet.next_check=pet.now()+15
     except (OSError,ValueError,KeyError,tk.TclError) as err:
+        if '--smoke-test' in sys.argv:
+            raise SystemExit(1)
         root.withdraw()
         messagebox.showerror('Wombat King',str(err))
         root.destroy()

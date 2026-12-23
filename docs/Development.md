@@ -28,3 +28,9 @@ The output is `dist\DesktopWombat.exe`. To rebuild only the helper, run `.\tools
 
 [Dot calling guide](https://learn.chatgpt.com/docs/dots/channels) · [Kando](https://github.com/kando-menu/kando) · [VPet](https://github.com/LorisYounger/VPet) · [Australian Museum: Bare-nosed Wombat](https://australian.museum/learn/animals/mammals/bare-nosed-wombat/)
 
+
+## Release checklist
+
+Run python tests/release_test.py, build the EXE, then run python tests/smoke.py. It copies only the EXE to a temporary directory, removes Python from PATH and exercises the window without calling a Dot. Also check on a clean Windows machine before claiming clean-machine compatibility.
+
+Bump VERSION in app/updates.py and publish the matching plain x.y.z VERSION file alongside the EXE on the downloads branch in one commit after checks pass. Tag builds run both checks before GitHub Releases publication.
